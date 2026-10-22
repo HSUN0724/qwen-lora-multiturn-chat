@@ -29,7 +29,7 @@
 ## 2. 專案結構
 
 ```text
-NLP2/
+NLP-HW2/
 ├── data/
 │   ├── raw_dialogues.txt   # 原始語料（人類好讀的「你／專家」格式，可自行擴充）
 │   ├── train.jsonl         # 轉換後的訓練資料（chat messages 格式）
@@ -117,8 +117,8 @@ LoRA 會凍結原本的模型權重，只在注意力層與 MLP 層（`q/k/v/o_p
 需要 Python 3.10+ 與支援 CUDA 的 PyTorch（請依自己的顯卡到 [pytorch.org](https://pytorch.org/get-started/locally/) 選擇安裝指令）。
 
 ```bash
-git clone https://github.com/HSUN0724/NLP.git
-cd NLP/NLP2
+git clone https://github.com/HSUN0724/NLP-HW2.git
+cd NLP-HW2
 pip install -r requirements.txt
 ```
 
