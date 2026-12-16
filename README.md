@@ -1,7 +1,20 @@
-# NLP HOMEWORK2：土味情話多輪對話專家（LoRA 微調）
+# 土味情話多輪對話專家：LoRA 微調 Qwen2.5-1.5B
 
 從 Hugging Face 下載開源對話模型 **Qwen2.5-1.5B-Instruct**，用自己整理的「土味情話」多輪對話語料做 **LoRA 微調**，
 讓模型變成一位會「一步一步教你怎麼接話」的土味情話專家，並可以進行多輪對話。
+
+## 專案亮點
+
+| 項目 | 內容 |
+| --- | --- |
+| 任務 | 讓通用對話模型學會特定口吻，用多輪對話一步一步教使用者接話 |
+| 成果 | 只訓練 **1.18%** 參數（18.5M），驗證 loss 由 2.98 降到 **2.08**；微調後能穩定用土味情話接話，原始模型做不到（見 6.3 實際對話比較） |
+| 方法 | LoRA（PEFT）微調 `Qwen2.5-1.5B-Instruct`，只對「專家的回答」計算 loss；自建 57 段、219 輪多輪對話語料 |
+| 實驗 | 從 loss 曲線判斷第 2 個 epoch 後開始過擬合，並整理改善方向 |
+| 技術 | Python · PyTorch · Hugging Face Transformers · PEFT |
+| 訓練環境 | NVIDIA RTX 5050 Laptop GPU（8 GB） |
+
+> 專案背景：AI 課程 NLP 單元的實作題目，完成後整理成可獨立重現的專案（附完整訓練紀錄與評估）。
 
 ---
 
@@ -29,7 +42,7 @@
 ## 2. 專案結構
 
 ```text
-NLP-HW2/
+qwen-lora-multiturn-chat/
 ├── data/
 │   ├── raw_dialogues.txt   # 原始語料（人類好讀的「你／專家」格式，可自行擴充）
 │   ├── train.jsonl         # 轉換後的訓練資料（chat messages 格式）
@@ -117,8 +130,8 @@ LoRA 會凍結原本的模型權重，只在注意力層與 MLP 層（`q/k/v/o_p
 需要 Python 3.10+ 與支援 CUDA 的 PyTorch（請依自己的顯卡到 [pytorch.org](https://pytorch.org/get-started/locally/) 選擇安裝指令）。
 
 ```bash
-git clone https://github.com/HSUN0724/NLP-HW2.git
-cd NLP-HW2
+git clone https://github.com/HSUN0724/qwen-lora-multiturn-chat.git
+cd qwen-lora-multiturn-chat
 pip install -r requirements.txt
 ```
 
@@ -149,7 +162,7 @@ python chat.py  --model Qwen/Qwen2.5-0.5B-Instruct
 
 ```bash
 python chat.py              # 互動模式，輸入 /reset 清空對話、/exit 離開
-python chat.py --demo       # 自動跑作業題目中的示範對話
+python chat.py --demo       # 自動跑示範對話
 python chat.py --no_adapter # 使用未微調的原始模型，比較差異
 ```
 
